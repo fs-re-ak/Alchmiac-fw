@@ -342,6 +342,11 @@ void get_and_send_motion_samples(void){
 		int16_t* imu_sample = ism330_ReadIMU();
 		int16_t* compass_sample = lis3mdl_ReadMag();
 
+		// A failed I2C read returns NULL: skip this sample instead of sending garbage or faulting
+		if(imu_sample == NULL || compass_sample == NULL){
+			return;
+		}
+
 		memcpy(motion_packet,imu_sample,6*sizeof(int16_t));
 		memcpy(&motion_packet[sizeof(int16_t)*6],compass_sample,3*sizeof(int16_t));
 

@@ -32,7 +32,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "hermes_ble.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -93,7 +93,7 @@ uint8_t statusBuffer[3];
 static event_packet_t current_event_payload;
 
 
-static uint8_t motion_packet[18] = {0};
+static uint8_t motion_packet[MOTION_PACKET_LENGTH] = {0};
 
 void SWA_Send_Notification(void);
 void SWB_Send_Notification(void);

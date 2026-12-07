@@ -33,7 +33,17 @@ do {\
 
 #define COPY_MOTION_SERVICE_UUID(uuid_struct) COPY_UUID_128(uuid_struct, 0x9f, 0xa4, 0x82, 0x00, 0x49, 0x67, 0x11, 0xe5, 0xa1, 0x51, 0x00, 0x02, 0xa5, 0xd5, 0xc5, 0x1b)
 #define COPY_MOTION_UUID(uuid_struct) COPY_UUID_128(uuid_struct, 0x9f, 0xa4, 0x82, 0x01, 0x49, 0x67, 0x11, 0xe5, 0xa1, 0x51, 0x00, 0x02, 0xa5, 0xd5, 0xc5, 0x1b)
-#define COPY_MOTION_CONFIG_UUID(uuid_struct) COPY_UUID_128(uuid_struct, 0x9f, 0xa4, 0x82, 0x02, 0x49, 0x67, 0x11, 0xe5, 0xa1, 0x51, 0x00, 0x02, 0xa5, 0xd5, 0xc5, 0x1b)
+
+/*
+ * Motion packet (characteristic 9fa48201, notify, 50 Hz while connected):
+ * 9 x int16, little-endian, in this order:
+ *   [0..2] accel X, Y, Z  (ISM330, +/-2 g,      0.061 mg/LSB)
+ *   [3..5] gyro  X, Y, Z  (ISM330, +/-250 dps,  8.75 mdps/LSB)
+ *   [6..8] mag   X, Y, Z  (LIS3MDL, +/-4 gauss, 6842 LSB/gauss)
+ * All axes travel in this one packet: separate gyro / compass characteristics were tried and dropped.
+ * Decoders: viziaMobile2 MotionDataParser.kt, NucleusKit hermes/realtime/proxy.py.
+ */
+#define MOTION_PACKET_LENGTH            18
 
 
 

@@ -175,8 +175,6 @@ typedef struct
   uint16_t eeg_data_char_handle;
   uint16_t event_char_handle;
   uint16_t motion_char_handle;
-  uint16_t gyro_char_handle;
-  uint16_t compass_char_handle;
   uint16_t eeg_config_char_handle;
 
   /* USER CODE END PTD_1 */
@@ -632,7 +630,7 @@ static tBleStatus Add_Motion_Notify_Service(void)
     COPY_MOTION_UUID(motion_char_uuid);
     ret = aci_gatt_add_char(BleApplicationContext.BleApplicationContext_legacy.motion_service_handle,
                            UUID_TYPE_128, (Char_UUID_t *) motion_char_uuid,
-                           18,
+                           MOTION_PACKET_LENGTH,
                            CHAR_PROP_NOTIFY,
                            ATTR_PERMISSION_NONE,
 						   GATT_NOTIFY_ATTRIBUTE_WRITE,
@@ -1034,36 +1032,16 @@ uint8_t  APP_BLE_Send_Event_Notification(event_packet_t* payload)
 
 
 
-uint8_t  APP_BLE_Send_IMU_Notification(uint8_t* accel)
+/* Sends one motion packet (MOTION_PACKET_LENGTH bytes, layout in hermes_ble.h). */
+uint8_t  APP_BLE_Send_IMU_Notification(uint8_t* motion)
 {
     uint8_t  ret = BLE_STATUS_INVALID_PARAMS;
 
 	ret = aci_gatt_update_char_value(BleApplicationContext.BleApplicationContext_legacy.motion_service_handle,
 									BleApplicationContext.motion_char_handle,
 									0, /* offset */
-									18, /* data length */
-									accel);
-
-	/*
-	ret = aci_gatt_update_char_value(BleApplicationContext.BleApplicationContext_legacy.motion_service_handle,
-									BleApplicationContext.gyro_char_handle,
-									0,
-									60,
-									gyro);
-    */
-    return ret;
-}
-
-
-uint8_t  APP_BLE_Send_Compass_Notification(uint8_t* compass)
-{
-    uint8_t  ret = BLE_STATUS_INVALID_PARAMS;
-
-	ret = aci_gatt_update_char_value(BleApplicationContext.BleApplicationContext_legacy.motion_service_handle,
-									BleApplicationContext.compass_char_handle,
-									0, /* offset */
-									6, /* data length */
-									compass);
+									MOTION_PACKET_LENGTH, /* data length */
+									motion);
 
     return ret;
 }
